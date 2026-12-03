@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Reel 02 · 5 ferramentas. Mesmo sistema do Reel 01: A = só animação; B = animação em cima (40%) + rosto embaixo (60%). */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #f1ece2; }
+      #root { position: relative; width: 100%; height: 100%; }
+      #fundo-areia { position: absolute; inset: 0; z-index: 0; background-color: #f1ece2;
+        background-image: radial-gradient(circle, #d9d1c2 2px, transparent 2.6px); background-size: 40px 40px; background-position: 20px 20px; }
+      #cam-moldura { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #e7e0d3; opacity: 0; }
+      #cam-pos, #cam-punch { position: absolute; inset: 0; }
+      #fala { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #emenda { position: absolute; left: 0; right: 0; top: 590px; height: 330px; z-index: 2; pointer-events: none; opacity: 0;
+        background: linear-gradient(180deg, #f1ece2 0%, rgba(241,236,226,.92) 22%, rgba(241,236,226,.55) 55%, rgba(241,236,226,0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.3" data-width="1080" data-height="1920">
+      <div id="fundo-areia"></div>
+      <div id="cam-moldura" data-layout-allow-overflow>
+        <div id="cam-pos"><div id="cam-punch">
+          <video id="fala" class="clip" src="assets/fala-cortada.mp4" data-start="0" data-duration="19.3" data-media-start="0" data-track-index="0" data-has-audio="true" playsinline></video>
+        </div></div>
+      </div>
+      <div id="emenda" data-layout-ignore></div>
+
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0" data-duration="2.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="comoesse" data-composition-id="comoesse" data-composition-src="compositions/comoesse.html" data-start="2.95" data-duration="2.61" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="f1" data-composition-id="f1" data-composition-src="compositions/f1.html" data-start="5.56" data-duration="1.98" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="f2" data-composition-id="f2" data-composition-src="compositions/f2.html" data-start="7.54" data-duration="1.66" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="f3" data-composition-id="f3" data-composition-src="compositions/f3.html" data-start="9.2" data-duration="1.54" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="f4" data-composition-id="f4" data-composition-src="compositions/f4.html" data-start="10.74" data-duration="1.56" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="f5" data-composition-id="f5" data-composition-src="compositions/f5.html" data-start="12.3" data-duration="1.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="repo" data-composition-id="repo" data-composition-src="compositions/repo.html" data-start="14.0" data-duration="3.32" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="17.32" data-duration="3.98" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="21.3" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
+
+      <!-- Efeitos sonoros (EarShot): o pico cai um quadro depois da imagem. -->
+      <audio id="sfx-00-pop-100" class="clip" src="assets/sfx/pop-100.wav" data-start="0.079" data-duration="0.19" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-01-whoosh-desce" class="clip" src="assets/sfx/whoosh-desce.wav" data-start="2.83" data-duration="0.915" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sfx-02-pop-chip-gancho" class="clip" src="assets/sfx/pop-chip-gancho.wav" data-start="3.967" data-duration="0.118" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="sfx-03-whoosh-a1" class="clip" src="assets/sfx/whoosh-a1.wav" data-start="5.464" data-duration="0.938" data-track-index="7" data-volume="0.32"></audio>
+      <audio id="sfx-04-pop-t1" class="clip" src="assets/sfx/pop-t1.wav" data-start="6.86" data-duration="0.2" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx-05-whoosh-b1" class="clip" src="assets/sfx/whoosh-b1.wav" data-start="7.413" data-duration="0.538" data-track-index="9" data-volume="0.3"></audio>
+      <audio id="sfx-06-pop-t2" class="clip" src="assets/sfx/pop-t2.wav" data-start="8.39" data-duration="0.15" data-track-index="10" data-volume="0.45"></audio>
+      <audio id="sfx-07-whoosh-a2" class="clip" src="assets/sfx/whoosh-a2.wav" data-start="9.118" data-duration="0.91" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="sfx-08-pop-t3" class="clip" src="assets/sfx/pop-t3.wav" data-start="10.14" data-duration="0.22" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-09-tick-download" class="clip" src="assets/sfx/tick-download.wav" data-start="10.523" data-duration="0.412" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="sfx-10-whoosh-b2" class="clip" src="assets/sfx/whoosh-b2.wav" data-start="10.613" data-duration="1.1" data-track-index="14" data-volume="0.3"></audio>
+      <audio id="sfx-11-pop-t4" class="clip" src="assets/sfx/pop-t4.wav" data-start="11.494" data-duration="0.25" data-track-index="15" data-volume="0.45"></audio>
+      <audio id="sfx-12-pop-pronto" class="clip" src="assets/sfx/pop-pronto.wav" data-start="11.587" data-duration="0.118" data-track-index="16" data-volume="0.35"></audio>
+      <audio id="sfx-13-whip-corte" class="clip" src="assets/sfx/whip-corte.wav" data-start="12.214" data-duration="0.939" data-track-index="17" data-volume="0.35"></audio>
+      <audio id="sfx-14-pop-t5" class="clip" src="assets/sfx/pop-t5.wav" data-start="13.183" data-duration="0.2565" data-track-index="18" data-volume="0.45"></audio>
+      <audio id="sfx-15-pop-melhores" class="clip" src="assets/sfx/pop-melhores.wav" data-start="13.269" data-duration="0.187" data-track-index="19" data-volume="0.35"></audio>
+      <audio id="sfx-16-whoosh-b4" class="clip" src="assets/sfx/whoosh-b4.wav" data-start="13.769" data-duration="1.15" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx-17-tick-r1" class="clip" src="assets/sfx/tick-r1.wav" data-start="14.999" data-duration="0.09" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="sfx-18-tick-r2" class="clip" src="assets/sfx/tick-r2.wav" data-start="15.219" data-duration="0.047" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="sfx-19-tick-r3" class="clip" src="assets/sfx/tick-r3.wav" data-start="15.439" data-duration="0.05" data-track-index="23" data-volume="0.35"></audio>
+      <audio id="sfx-20-tick-anel1" class="clip" src="assets/sfx/tick-anel1.wav" data-start="15.659" data-duration="0.094" data-track-index="24" data-volume="0.35"></audio>
+      <audio id="sfx-21-tick-anel2" class="clip" src="assets/sfx/tick-anel2.wav" data-start="15.879" data-duration="0.07" data-track-index="25" data-volume="0.3"></audio>
+      <audio id="sfx-22-swipe-cta" class="clip" src="assets/sfx/swipe-cta.wav" data-start="17.177" data-duration="0.676" data-track-index="26" data-volume="0.3"></audio>
+      <audio id="sfx-23-tecla-1" class="clip" src="assets/sfx/tecla-1.wav" data-start="17.739" data-duration="0.45" data-track-index="27" data-volume="0.55"></audio>
+      <audio id="sfx-24-tecla-2" class="clip" src="assets/sfx/tecla-2.wav" data-start="17.75" data-duration="0.45" data-track-index="28" data-volume="0.55"></audio>
+      <audio id="sfx-25-tecla-3" class="clip" src="assets/sfx/tecla-3.wav" data-start="17.878" data-duration="0.45" data-track-index="29" data-volume="0.55"></audio>
+      <audio id="sfx-26-tecla-4" class="clip" src="assets/sfx/tecla-4.wav" data-start="18.039" data-duration="0.45" data-track-index="30" data-volume="0.55"></audio>
+      <audio id="sfx-27-tecla-5" class="clip" src="assets/sfx/tecla-5.wav" data-start="18.05" data-duration="0.45" data-track-index="31" data-volume="0.55"></audio>
+      <audio id="sfx-28-tecla-6" class="clip" src="assets/sfx/tecla-6.wav" data-start="18.178" data-duration="0.45" data-track-index="32" data-volume="0.55"></audio>
+      <audio id="sfx-29-tecla-enviar" class="clip" src="assets/sfx/tecla-enviar.wav" data-start="18.533" data-duration="0.39" data-track-index="33" data-volume="0.6"></audio>
+      <audio id="sfx-30-pop-link" class="clip" src="assets/sfx/pop-link.wav" data-start="19.412" data-duration="0.18" data-track-index="34" data-volume="0.3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const mold = "#cam-moldura", pos = "#cam-pos", punch = "#cam-punch", emenda = "#emenda";
+      const ROUND = "inset(768px 0px -40px 0px round 30px)";
+      const FADE  = "inset(590px 0px -40px 0px round 0px)";
+      const CARD  = "inset(470px 190px 560px 190px round 32px)";
+      const B_POS = { x: 0, y: 288, scale: 1 };
+      const show = (t, clip, fade) => { tl.fromTo(mold, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, t); tl.set(mold, { clipPath: clip }, t); tl.set(emenda, { opacity: fade ? 1 : 0 }, t); tl.set(pos, B_POS, t); tl.set(punch, { scale: 1 }, t); };
+      const hide = (t) => { tl.set(mold, { opacity: 0 }, t); tl.set(emenda, { opacity: 0 }, t); };
+      const punchIn = (t, s = 1.08) => tl.fromTo(punch, { scale: 1 }, { scale: s, duration: 0.2, ease: "power3.out", immediateRender: false }, t);
+      tl.set(pos, { ...B_POS, transformOrigin: "0% 0%" }, 0);
+      tl.set(punch, { scale: 1, transformOrigin: "50% 52%" }, 0);
+
+      // 0 – 2,95 · B arredondado · "três ferramentas no seu Claude".
+      tl.set(mold, { opacity: 1, clipPath: ROUND }, 0);
+      punchIn(0.09, 1.1);
+      tl.to(punch, { scale: 1, duration: 0.3, ease: "power2.inOut" }, 1.4);
+      punchIn(2.55, 1.08);
+      // 2,95 – 5,56 · A · o vídeo encolhe para um celular no meio ("vídeos como esse").
+      tl.to(punch, { scale: 1, duration: 0.45, ease: "power3.inOut" }, 2.95);
+      tl.to(mold, { clipPath: CARD, duration: 0.45, ease: "power3.inOut" }, 2.95);
+      tl.to(pos, { x: 205, y: 311, scale: 0.62, duration: 0.45, ease: "power3.inOut" }, 2.95);
+      tl.to(pos, { y: 300, scale: 0.64, duration: 2.1, ease: "none" }, 3.4);
+      // A lista: alterna só animação e animação + rosto.
+      hide(5.56);
+      show(7.54, FADE, true);  punchIn(8.36);
+      hide(9.20);
+      show(10.74, ROUND, false); punchIn(11.47);
+      hide(12.30);
+      // 14,0 – 17,32 · B esmaecido · repositório.
+      show(14.0, FADE, true); punchIn(16.95, 1.07);
+      // 17,32 · A · comenta editar.
+      hide(17.32);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

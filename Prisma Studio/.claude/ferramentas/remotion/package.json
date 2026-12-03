@@ -1,0 +1,25 @@
+{
+  "name": "prisma-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Espaço Remotion do Prisma (motion no estilo padrão). Cada vídeo é uma pasta em src/<projeto>/ e public/<projeto>/.",
+  "scripts": {
+    "registrar": "node registrar.mjs",
+    "estudio": "node registrar.mjs && remotion studio",
+    "render": "node registrar.mjs && remotion render"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.541",
+    "@remotion/cli": "4.0.541",
+    "@remotion/google-fonts": "4.0.541",
+    "@remotion/renderer": "4.0.541",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.541"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

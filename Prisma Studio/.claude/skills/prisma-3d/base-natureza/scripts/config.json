@@ -1,0 +1,64 @@
+{
+ "duration": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "at": 0.5,
+   "words": "assets/voz/l1-palavras.json",
+   "until": 6.0,
+   "audio": "assets/voz/l1.wav",
+   "dur": 4.48,
+   "hold": 1.2
+  },
+  {
+   "id": "l2",
+   "at": 6.6,
+   "words": "assets/voz/l2-palavras.json",
+   "until": 12.0,
+   "audio": "assets/voz/l2.wav",
+   "dur": 3.76,
+   "hold": 2.0
+  },
+  {
+   "id": "l3",
+   "at": 12.15,
+   "words": "assets/voz/l3-palavras.json",
+   "until": 22.0,
+   "audio": "assets/voz/l3.wav",
+   "dur": 8.8,
+   "hold": 1.0
+  },
+  {
+   "id": "l4",
+   "at": 21.7,
+   "words": "assets/voz/l4-palavras.json",
+   "until": 30.0,
+   "audio": "assets/voz/l4.wav",
+   "dur": 7.04,
+   "hold": 1.0
+  }
+ ],
+ "audio": [
+  {
+   "id": "mix",
+   "src": "assets/mix.wav",
+   "at": 0,
+   "duration": 30
+  }
+ ],
+ "legenda": {
+  "estilo": "curta",
+  "max": 3,
+  "chars": 16,
+  "pausa": 0.28,
+  "destaques": [
+   "Lucas",
+   "veado",
+   "veadinho"
+  ],
+  "sozinhas": [
+   "veado",
+   "veadinho"
+  ]
+ }
+}

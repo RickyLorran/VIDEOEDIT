@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "Inter Tight"; font-weight: 800; src: url("assets/fonts/InterTight-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
+    @font-face { font-family: "Geist"; font-weight: 500; src: url("assets/fonts/Geist-Medium.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; }
+    .caixa { display: inline-block; padding: 0 28px 10px; border-radius: 14px; background: #2b2675; color: #f1ece2; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; line-height: 1.05; box-shadow: 0 20px 50px rgba(43,38,117,.22); }
+    .tile { position: absolute; border-radius: 26px; background: #e7e0d3; border: 2px solid #cdc4b3; box-shadow: 0 20px 50px rgba(60,45,20,.13); overflow: hidden; }
+    .rot { font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .08em; color: #5e5950; }
+    .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #d1d84e; color: #1d1f22; font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .06em; }
+    #g-bloco { position: absolute; left: 60px; right: 60px; top: 220px; text-align: center; }
+    #g-linha1 { font-family: "Inter Tight", sans-serif; font-weight: 800; font-size: 84px; line-height: 1; letter-spacing: -.04em; color: #1d1f22; }
+    #g-num { display: inline-block; color: #6c5ce0; }
+    #g-caixa { margin-top: 16px; font-size: 96px; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="g-bloco" class="clip" data-start="0" data-duration="2.95">
+      <div id="g-linha1"><span id="g-num">3</span> ferramentas</div>
+      <div><span id="g-caixa" class="caixa">no seu Claude</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#g-caixa", { scaleX: 0.88 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 0);
+    tl.fromTo("#g-num", { scale: 1 }, { scale: 1.25, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 0.09);
+    tl.to("#g-bloco", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.14, ease: "power3.in" }, 2.8);
+    window.__timelines["gancho"] = tl;
+  </script>
+</template>

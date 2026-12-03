@@ -1,0 +1,24 @@
+{
+ "nome": "Prisma padrão",
+ "cores": {
+  "fundo": "#f5f2ec",
+  "ponto": "#dfd9cd",
+  "cartao": "#ebe6dc",
+  "borda": "#d2cbbd",
+  "tinta": "#15171c",
+  "suave": "#5c5f67",
+  "marcatexto": "#ffd23f",
+  "acento": "#ff5a36",
+  "titulo": "#15171c",
+  "selo": "#8be0c9"
+ },
+ "fontes": {
+  "forte":    {"familia": "Inter Tight",      "arquivo": "InterTight-ExtraBold.woff2"},
+  "destaque": {"familia": "Instrument Serif", "arquivo": "InstrumentSerif-Italic.woff2"},
+  "texto":    {"familia": "Geist",            "arquivo": "Geist-Medium.woff2"},
+  "mono":     {"familia": "Geist Mono",       "arquivo": "GeistMono-Medium.woff2"}
+ },
+ "legenda": {"palavras_por_bloco": [1, 3], "caixa": "alta", "destaque": "marcatexto"},
+ "cta": {"verbo": "comenta", "palavra": "quero", "linha": "que eu te mando o *link*"},
+ "ritmo": "troca de plano a cada 2–4 s; gancho com 1–2 planos claros"
+}

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Inter Tight"; font-weight: 800; src: url("assets/fonts/InterTight-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
+    @font-face { font-family: "Geist"; font-weight: 500; src: url("assets/fonts/Geist-Medium.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; }
+    .caixa { display: inline-block; padding: 0 28px 10px; border-radius: 14px; background: #2b2675; color: #f1ece2; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; line-height: 1.05; box-shadow: 0 20px 50px rgba(43,38,117,.22); }
+    .tile { position: absolute; border-radius: 26px; background: #e7e0d3; border: 2px solid #cdc4b3; box-shadow: 0 20px 50px rgba(60,45,20,.13); overflow: hidden; }
+    .rot { font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .08em; color: #5e5950; }
+    .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #d1d84e; color: #1d1f22; font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .06em; }
+    #r-card { left: 120px; width: 840px; top: 188px; height: 440px; padding: 26px 34px; }
+    #r-topo { display: flex; justify-content: space-between; }
+    .r-lin { display: flex; align-items: center; gap: 18px; height: 62px; border-top: 2px solid #d9d1c2; font-family: "Geist Mono", monospace; font-size: 34px; color: #1d1f22; }
+    .r-lin:first-of-type { margin-top: 14px; }
+    .r-lin i { width: 34px; height: 26px; border-radius: 6px; background: #a99bf7; }
+    #r-n { color: #6c5ce0; }
+  </style>
+  <div id="root" data-composition-id="repo" data-width="1080" data-height="1920">
+    <div id="r-card" class="tile clip" data-start="0" data-duration="3.32">
+      <div id="r-topo"><span class="rot">REPOSITÓRIO · GITHUB</span><span class="rot" id="r-n">5 PASTAS</span></div>
+      <div class="r-lin" id="r-l0"><i></i>ffmpeg/</div><div class="r-lin" id="r-l1"><i></i>whisper/</div><div class="r-lin" id="r-l2"><i></i>yt-dlp/</div><div class="r-lin" id="r-l3"><i></i>remotion/</div><div class="r-lin" id="r-l4"><i></i>heygen/</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local 0 = 14,0 s. As pastas entram enquanto ele fala "todas essas ferramentas".
+    tl.fromTo("#r-card", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "expo.out" }, 0.02);
+    tl.fromTo("#r-l0", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 0.95);
+    tl.fromTo("#r-l1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 1.17);
+    tl.fromTo("#r-l2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 1.39);
+    tl.fromTo("#r-l3", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 1.61);
+    tl.fromTo("#r-l4", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 1.83);
+    tl.fromTo("#r-card", { scale: 1 }, { scale: 1.04, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.95);
+    tl.to("#r-card", { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power3.in" }, 3.18);
+    window.__timelines["repo"] = tl;
+  </script>
+</template>

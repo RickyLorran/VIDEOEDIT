@@ -1,0 +1,9 @@
+[project]
+name = "prisma-ferramentas"
+version = "1.0.0"
+description = "Ferramentas Python do Prisma (som, música, voz, legendas). Rode com: uv run --project .claude/ferramentas python <script>"
+requires-python = ">=3.10,<3.14"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "soundfile>=0.12", "soxr>=0.3", "pillow>=10", "faster-whisper>=1.1"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,107 @@
+{
+ "duracao": 30,
+ "lufs": -14,
+ "pico": -1.5,
+ "voz": [
+  {
+   "src": "assets/voz/l1.wav",
+   "at": 0.5
+  },
+  {
+   "src": "assets/voz/l2.wav",
+   "at": 6.6
+  },
+  {
+   "src": "assets/voz/l3.wav",
+   "at": 12.15
+  },
+  {
+   "src": "assets/voz/l4.wav",
+   "at": 21.7
+  }
+ ],
+ "musica": {
+  "src": "assets/trilha.wav",
+  "db": -12,
+  "abaixa": 9,
+  "fim": 28.84,
+  "fade": 0.5
+ },
+ "ambiente": {
+  "src": "assets/sfx/ambiente-mata.wav",
+  "db": -20
+ },
+ "incluir": [
+  "scripts/eventos.json"
+ ],
+ "eventos": [
+  {
+   "t": 6.0,
+   "som": "arquivo:assets/sfx/folhas-passo-adulto.wav",
+   "inicio": 0.45,
+   "corte": 0.75,
+   "pico": 0.3,
+   "db": -10,
+   "nota": "transição 1: folhagem atravessa a lente (folhas reais)"
+  },
+  {
+   "t": 6.02,
+   "som": "earshot:swipe/cloth",
+   "db": -12,
+   "pan": -0.2
+  },
+  {
+   "t": 9.52,
+   "som": "earshot:pro_shimmer/m1",
+   "db": -11,
+   "pan": 0.3,
+   "nota": "Lucas estufa o peito em 'veadinho'"
+  },
+  {
+   "t": 12.0,
+   "som": "earshot:whoosh_fast/whip",
+   "apex": 0.3,
+   "db": -6,
+   "pan": 0.2,
+   "nota": "transição 2: chicote"
+  },
+  {
+   "t": 19.05,
+   "som": "foley:mata:graveto",
+   "db": -14,
+   "pan": 0.1,
+   "nota": "tropeço"
+  },
+  {
+   "t": 19.17,
+   "som": "arquivo:assets/sfx/tropeco.wav",
+   "db": -6,
+   "pan": 0.1,
+   "pico": 0.13
+  },
+  {
+   "t": 20.78,
+   "som": "earshot:mallet/flourish",
+   "db": -15,
+   "pan": 0.1,
+   "nota": "pose orgulhosa"
+  },
+  {
+   "t": 22.05,
+   "som": "earshot:riser/swell",
+   "db": -12,
+   "nota": "transição 3: o sol estoura a lente"
+  },
+  {
+   "t": 22.06,
+   "som": "earshot:pro_shimmer/m3",
+   "db": -13
+  },
+  {
+   "t": 25.0,
+   "som": "earshot:pro_whoosh_big/tonal",
+   "db": -13,
+   "nota": "transição 4: puxada de foco"
+  }
+ ]
+}

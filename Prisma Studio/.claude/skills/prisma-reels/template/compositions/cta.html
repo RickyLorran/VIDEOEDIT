@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Inter Tight"; font-weight: 800; src: url("assets/fonts/InterTight-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
+    @font-face { font-family: "Geist"; font-weight: 500; src: url("assets/fonts/Geist-Medium.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; }
+    .caixa { display: inline-block; padding: 0 28px 10px; border-radius: 14px; background: #2b2675; color: #f1ece2; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; line-height: 1.05; box-shadow: 0 20px 50px rgba(43,38,117,.22); }
+    .tile { position: absolute; border-radius: 26px; background: #e7e0d3; border: 2px solid #cdc4b3; box-shadow: 0 20px 50px rgba(60,45,20,.13); overflow: hidden; }
+    .rot { font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .08em; color: #5e5950; }
+    .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #d1d84e; color: #1d1f22; font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .06em; }
+    #c-bloco { position: absolute; left: 70px; right: 70px; top: 560px; text-align: center; }
+    #c-comenta { font-family: "Inter Tight", sans-serif; font-weight: 800; font-size: 96px; letter-spacing: -.035em; color: #1d1f22; }
+    #c-campo { position: relative; margin: 36px auto 0; width: 900px; height: 190px; border-radius: 999px; background: #ffffff; border: 3px solid #cdc4b3; box-shadow: 0 24px 60px rgba(60,45,20,.14); }
+    #c-texto { position: absolute; inset: 0; padding-left: 15px; display: flex; align-items: center; justify-content: center; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -.01em; color: #1d1f22; white-space: nowrap; }
+    #c-texto span { display: inline-block; }
+    #c-caret { display: inline-block; width: 5px; height: 112px; margin-left: 10px; background: #6c5ce0; border-radius: 3px; opacity: 0; }
+    #c-enviar { position: absolute; right: 28px; top: 27px; width: 130px; height: 130px; border-radius: 50%; background: #2b2675; display: flex; align-items: center; justify-content: center; color: #f1ece2; font-family: "Inter Tight", sans-serif; font-weight: 800; font-size: 64px; }
+    #c-sub { margin-top: 44px; font-family: "Inter Tight", sans-serif; font-weight: 800; font-size: 60px; letter-spacing: -.03em; color: #1d1f22; }
+    #c-sub .mk { position: relative; display: inline-block; padding: 0 .14em; }
+    #c-sub .mk i { position: absolute; left: 0; right: 0; top: .28em; bottom: .02em; border-radius: 999px; background: #a99bf7; }
+    #c-sub .mk b { position: relative; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.16em; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="c-bloco" class="clip" data-start="0" data-duration="3.98" data-layout-allow-overlap>
+      <div id="c-comenta">comenta</div>
+      <div id="c-campo">
+        <div id="c-texto"><span id="c-l0">e</span><span id="c-l1">d</span><span id="c-l2">i</span><span id="c-l3">t</span><span id="c-l4">a</span><span id="c-l5">r</span><span id="c-caret"></span></div>
+        <div id="c-enviar">↑</div>
+      </div>
+      <div id="c-sub">que eu te envio o <span class="mk"><i></i><b>link</b></span></div>
+    </div>
+  </div>
+  <script>
+    // Local 0 = 17,32 s ("comenta"). Cada letra de "editar" é uma tecla (o som está em sons no index).
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c-comenta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 0.0);
+    tl.fromTo("#c-campo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)" }, 0.08);
+    for (let i = 0; i < 6; i++) tl.fromTo("#c-l" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.05 }, 0.4 + i * 0.1);
+    tl.set("#c-caret", { opacity: 1 }, 0.95);
+    tl.to("#c-caret", { opacity: 0, duration: 0.01, yoyo: true, repeat: 3, repeatDelay: 0.25 }, 1.2);
+    // Enviar.
+    tl.to("#c-enviar", { scale: 0.86, duration: 0.06, yoyo: true, repeat: 1 }, 1.2);
+    tl.fromTo("#c-campo", { borderColor: "#cdc4b3" }, { borderColor: "#6c5ce0", duration: 0.2 }, 1.22);
+    tl.fromTo("#c-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, 1.25);
+    tl.fromTo("#c-sub .mk i", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 2.1);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

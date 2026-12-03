@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "Inter Tight"; font-weight: 800; src: url("assets/fonts/InterTight-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
+    @font-face { font-family: "Geist"; font-weight: 500; src: url("assets/fonts/Geist-Medium.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; }
+    .caixa { display: inline-block; padding: 0 28px 10px; border-radius: 14px; background: #2b2675; color: #f1ece2; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; line-height: 1.05; box-shadow: 0 20px 50px rgba(43,38,117,.22); }
+    .tile { position: absolute; border-radius: 26px; background: #e7e0d3; border: 2px solid #cdc4b3; box-shadow: 0 20px 50px rgba(60,45,20,.13); overflow: hidden; }
+    .rot { font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .08em; color: #5e5950; }
+    .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #d1d84e; color: #1d1f22; font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: .06em; }
+    #f4-wrap { position: absolute; left: 70px; width: 940px; top: 182px; height: 560px; padding: 36px 44px; transform-origin: 50% 0%; }
+    #f4-topo .chip { font-size: 36px; }
+    #f4-topo { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    #f4-num { font-family: "Geist Mono", monospace; font-size: 36px; letter-spacing: .08em; color: #6c5ce0; }
+    #f4-nome { margin-top: 26px; font-family: "Inter Tight", sans-serif; font-weight: 800; font-size: 140px; line-height: .95; letter-spacing: -.045em; color: #1d1f22; white-space: nowrap; }
+    #f4-desc { margin-top: 14px; font-family: "Geist", sans-serif; font-weight: 500; font-size: 38px; color: #5e5950; }
+    #f4-ani { position: absolute; left: 44px; right: 44px; bottom: 34px; height: 140px; overflow: hidden; }
+    #f4-cod { position: absolute; left: 0; top: 18px; font-family: "Geist Mono", monospace; font-size: 40px; color: #1d1f22; }
+    #f4-cod b { color: #6c5ce0; font-weight: 500; }
+    #f4-forma { position: absolute; left: 560px; top: 22px; width: 90px; height: 90px; border-radius: 20px; background: #2b2675; }
+  </style>
+  <div id="root" data-composition-id="f4" data-width="1080" data-height="1920">
+    <div id="f4-wrap" class="tile clip" data-start="0" data-duration="1.56" data-layout-allow-overlap>
+      <div id="f4-topo"><span id="f4-num">FERRAMENTA 04 / 03</span><span class="chip" id="f4-bonus">+ BÔNUS</span></div>
+      <div id="f4-nome">Remotion</div>
+      <div id="f4-desc">anima vídeo com código</div>
+      <div id="f4-ani"><div id="f4-cod"><b>&lt;Video</b> /<b>&gt;</b></div><div id="f4-forma"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local 0 = 10.74 s. O nome é dito em 0.73 s.
+    tl.fromTo("#f4-wrap", { opacity: 0, y: 80, scale: 0.736 }, { opacity: 1, y: 0, scale: 0.8, duration: 0.36, ease: "expo.out" }, 0);
+    tl.fromTo("#f4-nome", { opacity: 0.0, filter: "blur(10px)", scale: 1.12, transformOrigin: "0% 50%" }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.22, ease: "expo.out" }, 0.68);
+    tl.fromTo("#f4-desc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, 0.22);
+    tl.fromTo("#f4-forma", { x: 0, rotation: 0 }, { x: 160, rotation: 180, duration: 0.5, ease: "power2.inOut", yoyo: true, repeat: 2 }, 0.1);
+    tl.fromTo("#f4-bonus", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2)" }, 0.83);
+    tl.to("#f4-wrap", { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.13, ease: "power3.in" }, 1.41);
+
+    window.__timelines["f4"] = tl;
+  </script>
+</template>
